@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.7</title><style>
-*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}#friendship{font-size:12px;color:#936e7e;text-align:center;min-height:20px;margin-bottom:7px}#chatInfo{font-size:13px;text-align:center;background:#fff7ee;border-radius:12px;padding:8px;margin:8px 0}#chatInfo[hidden]{display:none}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.7</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。ゆきだるまたちが階段を登ったり降りたりするよ。お部屋の出入口はふわっと通り抜ける演出にしたよ！</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div id="friendship">💞 仲良し度は交流すると上がるよ</div><div id="chatInfo" hidden><span id="chatText"></span> <button id="chatNext" type="button">💬 会話を見る</button></div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.7：階段の位置を修正し、壁・ドアの境界をフェード演出に変更。移動時の揺れを小さくして、会話・お世話機能を維持しました。</div></div><script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.8</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}#friendship{font-size:12px;color:#936e7e;text-align:center;min-height:20px;margin-bottom:7px}#chatInfo{font-size:13px;text-align:center;background:#fff7ee;border-radius:12px;padding:8px;margin:8px 0}#chatInfo[hidden]{display:none}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.8</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。雪だるまたちはゆっくりおうちで過ごすよ。外に出入りするときは、外壁の手前でふわっと消えるよ！</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div id="friendship">💞 仲良し度は交流すると上がるよ</div><div id="chatInfo" hidden><span id="chatText"></span> <button id="chatNext" type="button">💬 会話を見る</button></div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.8：歩く速さと部屋移動を控えめに調整。玄関は外壁の手前で消え、室内ドア付近で現れます。会話と仲良し度は維持。</div></div><script>
 (()=>{'use strict';
 const C=document.getElementById('scene'),ctx=C.getContext('2d'),S=document.getElementById('status'),B=document.getElementById('bubble'),clock=document.getElementById('clock');
 const W=1200,H=675;
@@ -14,11 +14,11 @@ const rooms=[
 {id:'garden',name:'🌲 お庭',x:4,y:344,w:177,h:290,walk:{x:35,y:565,w:115,h:50}}];
 const R=id=>rooms.find(r=>r.id===id)||rooms[3];
 
-/* Ver.0.7: 1200x675 watercolor-background routes; staircase x~583. */
-const WALK_SPEED=66;
+/* Ver.0.8: 1200x675 watercolor-background routes; staircase x~583. */
+const WALK_SPEED=34; // 速すぎない、ゆったりした歩行
 const ROOM_LINKS={garden:['living'],living:['garden','kitchen','craft'],kitchen:['living','play'],play:['kitchen'],bed:['craft'],craft:['bed','salon','living'],salon:['craft']};
 const PASSAGES={
- 'garden|living':[{x:150,y:570},{x:188,y:551},{x:240,y:529,portal:{x:287,y:529}},{x:350,y:537}],
+ 'garden|living':[{x:119,y:581},{x:148,y:568,portal:{x:266,y:534}},{x:308,y:534}],
  'kitchen|living':[{x:690,y:534},{x:632,y:533,portal:{x:608,y:533}},{x:520,y:533}],
  'kitchen|play':[{x:857,y:535},{x:902,y:535,portal:{x:925,y:535}},{x:965,y:535}],
  'bed|craft':[{x:449,y:310},{x:511,y:310,portal:{x:544,y:310}},{x:652,y:310}],
@@ -247,7 +247,17 @@ function updateSocial(t){
  if(t<nextSocialAt||!dialogueEvents.length)return;
  const eligible=dialogueEvents.filter(e=>canStartEvent(e,t));
  if(!eligible.length){nextSocialAt=t+3000;return}
- const weighted=eligible.map(e=>({e,w:Math.max(0.1,Number(e.weight)||1)}));
+ // Prefer gatherings where friends already share the destination room.
+ // This keeps the 15–25s conversation cadence without constantly moving the whole house.
+ const fewestMoves=Math.min(...eligible.map(e=>e.participants.filter(id=>{
+  const person=people.find(p=>p.name===ID_NAMES[id]);
+  return person && person.room!==R(ROOM_ALIASES[e.room]||e.room).id;
+ }).length));
+ const nearby=eligible.filter(e=>e.participants.filter(id=>{
+  const person=people.find(p=>p.name===ID_NAMES[id]);
+  return person && person.room!==R(ROOM_ALIASES[e.room]||e.room).id;
+ }).length===fewestMoves);
+ const weighted=nearby.map(e=>({e,w:Math.max(0.1,Number(e.weight)||1)}));
  const total=weighted.reduce((sum,x)=>sum+x.w,0);
  let chance=Math.random()*total;
  const chosen=weighted.find(x=>(chance-=x.w)<=0)?.e||weighted[weighted.length-1].e;
@@ -361,14 +371,14 @@ function update(t){
   }
   if(t<=p.next||busyNames.has(p.name))continue;
   // A minority of decisions become a true multi-room walk.
-  if(Math.random()<.22){
+  if(Math.random()<.035){
    const other=rooms.filter(r=>r.id!==p.room);
    const next=other[Math.floor(Math.random()*other.length)];
    startWalk(p,next.id,point(next));
   }else{
    const q=point(R(p.room));p.tx=q.x;p.ty=q.y;
   }
-  p.next=t+2300+Math.random()*5000;
+  p.next=t+5000+Math.random()*6500;
  }
  updateSocial(t);
  if(t-lastSave>6500){store();lastSave=t}
