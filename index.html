@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.4</title><style>
-*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}#friendship{font-size:12px;color:#936e7e;text-align:center;min-height:20px;margin-bottom:7px}#chatInfo{font-size:13px;text-align:center;background:#fff7ee;border-radius:12px;padding:8px;margin:8px 0}#chatInfo[hidden]{display:none}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.4</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。雪だるまたちが友達とおしゃべりするよ！吹き出しや「会話を見る」をタップしてね。</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div id="friendship">💞 仲良し度は交流すると上がるよ</div><div id="chatInfo" hidden><span id="chatText"></span> <button id="chatNext" type="button">💬 会話を見る</button></div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.4：25種類の交流イベントと仲良し度を追加。仲良し度はこのブラウザに保存されます。部屋間の移動は引き続き試作中です。</div></div><script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.5</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}#friendship{font-size:12px;color:#936e7e;text-align:center;min-height:20px;margin-bottom:7px}#chatInfo{font-size:13px;text-align:center;background:#fff7ee;border-radius:12px;padding:8px;margin:8px 0}#chatInfo[hidden]{display:none}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.5</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。雪だるまたちは15〜25秒くらいの間隔でおしゃべりするよ。会話は自動で進み、タップで読み直せるよ！</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div id="friendship">💞 仲良し度は交流すると上がるよ</div><div id="chatInfo" hidden><span id="chatText"></span> <button id="chatNext" type="button">💬 会話を見る</button></div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.5：会話が自動で進み、直前のおしゃべりは「読み直す」で見返せます。会話の開始目安は15〜25秒ごと（会話中は次の開始を待ちます）。</div></div><script>
 (()=>{'use strict';
 const C=document.getElementById('scene'),ctx=C.getContext('2d'),S=document.getElementById('status'),B=document.getElementById('bubble'),clock=document.getElementById('clock');
 const W=1200,H=675;
@@ -63,7 +63,9 @@ function updateFriendshipInfo(){
 }
 let dialogueEvents=[];
 let activeEvent=null;
-let nextSocialAt=performance.now()+10000;
+let nextSocialAt=performance.now()+6500;
+let replayEvent=null,replayIndex=0;
+let hiddenAt=null;
 const eventSeen=new Map();
 const busyNames=new Set();
 const chatInfo=document.getElementById('chatInfo');
@@ -102,7 +104,10 @@ function prepareEvent(e,t){
   p.next=t+90000;
  });
  activeEvent={e,participants,phase:'gathering',start:t,deadline:t+30000,variant:[],line:0};
+ // 会話開始時刻を基準に次の開始目安を決める（15〜25秒）。
+ nextSocialAt=t+15000+Math.random()*10000;
  eventSeen.set(e.id,t);
+ replayEvent=null;
  chatInfo.hidden=false;
  chatText.textContent=participants.map(p=>p.name).join('・')+' が集まっているよ…';
  chatNext.textContent='💬 会話を読む';chatNext.disabled=true;
@@ -113,7 +118,7 @@ function beginTalk(t){
  const choices=activeEvent.e.variants.filter(v=>Array.isArray(v)&&v.length>0);
  if(!choices.length){finishTalk(false);return}
  activeEvent.variant=choices[Math.floor(Math.random()*choices.length)];
- activeEvent.line=0;activeEvent.deadline=t+40000;
+ activeEvent.line=0;activeEvent.deadline=t+3600;
  showCurrentLine();
 }
 function showCurrentLine(){
@@ -124,15 +129,33 @@ function showCurrentLine(){
  chatInfo.hidden=false;
  chatText.textContent=name+'「'+line.text+'」';
  chatNext.disabled=false;
- chatNext.textContent=activeEvent.line===activeEvent.variant.length-1?'💞 お話を終える':'💬 続きを読む';
+ chatNext.textContent='↺ 最初から読む';
  B.textContent='💬 '+activeEvent.participants.map(p=>p.name).join('・')+'のおしゃべり';
 }
 function advanceTalk(){
- if(!activeEvent)return;
- if(activeEvent.phase==='gathering')return;
+ if(!activeEvent||activeEvent.phase!=='talking')return;
  activeEvent.line++;
  if(activeEvent.line>=activeEvent.variant.length)finishTalk(true);
- else{activeEvent.deadline=performance.now()+40000;showCurrentLine()}
+ else{activeEvent.deadline=performance.now()+3600;showCurrentLine()}
+}
+function rewindActiveTalk(){
+ if(!activeEvent||activeEvent.phase!=='talking')return;
+ activeEvent.line=0;
+ activeEvent.deadline=performance.now()+4500;
+ showCurrentLine();
+}
+function showReplayLine(){
+ if(!replayEvent)return;
+ const l=replayEvent.lines[replayIndex];
+ chatInfo.hidden=false;
+ chatText.textContent=(ID_NAMES[l.speaker]||l.speaker)+'「'+l.text+'」 ('+(replayIndex+1)+'/'+replayEvent.lines.length+')';
+ chatNext.disabled=false;
+ chatNext.textContent=replayIndex===replayEvent.lines.length-1?'↺ 最初から読む':'💬 次のセリフ';
+}
+function replayLastTalk(){
+ if(activeEvent){rewindActiveTalk();return}
+ if(!replayEvent)return;
+ replayIndex=0;showReplayLine();
 }
 function finishTalk(completed){
  const active=activeEvent;if(!active)return;
@@ -144,34 +167,59 @@ function finishTalk(completed){
   saveFriendships();
   B.textContent='💕 '+active.participants.map(p=>p.name).join('・')+'の仲良し度が少し上がったよ！';
   updateFriendshipInfo();
- }else B.textContent='⛄ みんなはまたそれぞれの時間に戻ったよ';
+  replayEvent={lines:active.variant.map(x=>({...x})),people:active.participants.map(p=>p.name)};
+  replayIndex=0;
+  chatInfo.hidden=false;
+  chatText.textContent=active.participants.map(p=>p.name).join('・')+'のおしゃべりが終わったよ';
+  chatNext.disabled=false;chatNext.textContent='↺ おしゃべりを読み直す';
+ }else{
+  B.textContent='⛄ みんなはまたそれぞれの時間に戻ったよ';
+  chatInfo.hidden=true;
+ }
  for(const p of active.participants){busyNames.delete(p.name);p.next=performance.now()+900+Math.random()*2000}
- activeEvent=null;chatInfo.hidden=true;
- nextSocialAt=performance.now()+32000+Math.random()*20000;
+ activeEvent=null;
+ // 長い会話の直後は最低3秒だけ間隔を空ける。
+ nextSocialAt=Math.max(nextSocialAt,performance.now()+3000);
 }
 function updateSocial(t){
  if(document.hidden)return;
  if(activeEvent){
   if(activeEvent.phase==='gathering'){
    if(activeEvent.participants.every(p=>Math.hypot(p.x-p.tx,p.y-p.ty)<4)||t-activeEvent.start>14000)beginTalk(t);
-  }else if(t>activeEvent.deadline)finishTalk(true);
+  }else if(t>=activeEvent.deadline)advanceTalk();
   return;
  }
  if(t<nextSocialAt||!dialogueEvents.length)return;
  const eligible=dialogueEvents.filter(e=>canStartEvent(e,t));
- if(!eligible.length){nextSocialAt=t+10000;return}
+ if(!eligible.length){nextSocialAt=t+3000;return}
  const weighted=eligible.map(e=>({e,w:Math.max(0.1,Number(e.weight)||1)}));
- const total=weighted.reduce((s,x)=>s+x.w,0);let chance=Math.random()*total;
+ const total=weighted.reduce((sum,x)=>sum+x.w,0);
+ let chance=Math.random()*total;
  const chosen=weighted.find(x=>(chance-=x.w)<=0)?.e||weighted[weighted.length-1].e;
  prepareEvent(chosen,t);
 }
 chatNext.addEventListener('click',()=>{
- if(!activeEvent)return;
- if(zoom!==activeEvent.participants[0].room)zoom=activeEvent.participants[0].room;
- advanceTalk();
+ if(activeEvent){
+  if(activeEvent.phase==='talking'){
+   if(zoom!==activeEvent.participants[0].room)zoom=activeEvent.participants[0].room;
+   rewindActiveTalk();
+  }
+  return;
+ }
+ if(!replayEvent)return;
+ if(chatNext.textContent.includes('おしゃべりを読み直す')||replayIndex>=replayEvent.lines.length-1){
+  replayIndex=0;
+ }else replayIndex++;
+ showReplayLine();
 });
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden && activeEvent){activeEvent.deadline+=120000;nextSocialAt+=120000}
+ const t=performance.now();
+ if(document.hidden){hiddenAt=t;return}
+ if(hiddenAt===null)return;
+ const delta=t-hiddenAt;
+ if(activeEvent){activeEvent.start+=delta;activeEvent.deadline+=delta}
+ nextSocialAt+=delta;
+ hiddenAt=null;
 });
 
 function store(){try{localStorage.setItem('yukidaruma-v01',JSON.stringify(people.map(p=>({room:p.room,x:p.x,y:p.y,joy:p.joy,food:p.food,energy:p.energy}))))}catch{}}
@@ -248,11 +296,11 @@ function refresh(){S.textContent=selected?`${selected.name}｜🍙${Math.round(s
 C.addEventListener('click',e=>{const rect=C.getBoundingClientRect(),u=(e.clientX-rect.left)*W/rect.width,v=(e.clientY-rect.top)*H/rect.height,cam=getCamera(),px=(u-cam.dx)/cam.scale,py=(v-cam.dy)/cam.scale;
 if(activeEvent&&activeEvent.phase==='talking'){
  const speaker=activeEvent.participants.find(p=>p.name===ID_NAMES[activeEvent.variant[activeEvent.line]?.speaker]);
- if(speaker?.talkBox && px>=speaker.talkBox.x-8&&px<=speaker.talkBox.x+speaker.talkBox.w+8&&py>=speaker.talkBox.y-8&&py<=speaker.talkBox.y+speaker.talkBox.h+8){advanceTalk();return}
+ if(speaker?.talkBox && px>=speaker.talkBox.x-8&&px<=speaker.talkBox.x+speaker.talkBox.w+8&&py>=speaker.talkBox.y-8&&py<=speaker.talkBox.y+speaker.talkBox.h+8){rewindActiveTalk();return}
 }
 let best=null,dist=34;for(const p of people){const d=Math.hypot(p.x-px,p.y-24-py);if(d<dist){dist=d;best=p}}
 if(best){selected=best;
- if(activeEvent&&activeEvent.phase==='talking'&&activeEvent.participants.includes(best))advanceTalk();
+ if(activeEvent&&activeEvent.phase==='talking'&&activeEvent.participants.includes(best))rewindActiveTalk();
  else B.textContent=best.name+'「こんにちは！ きょうもよろしくね！」';
  refresh();return}
 const r=rooms.find(r=>px>=r.x&&px<=r.x+r.w&&py>=r.y&&py<=r.y+r.h);if(r){zoom=r.id;B.textContent=`${r.name}を拡大したよ！ 雪だるまをタップしてね。`}});
