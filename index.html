@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.5</title><style>
-*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}#friendship{font-size:12px;color:#936e7e;text-align:center;min-height:20px;margin-bottom:7px}#chatInfo{font-size:13px;text-align:center;background:#fff7ee;border-radius:12px;padding:8px;margin:8px 0}#chatInfo[hidden]{display:none}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.5</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。雪だるまたちは15〜25秒くらいの間隔でおしゃべりするよ。会話は自動で進み、タップで読み直せるよ！</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div id="friendship">💞 仲良し度は交流すると上がるよ</div><div id="chatInfo" hidden><span id="chatText"></span> <button id="chatNext" type="button">💬 会話を見る</button></div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.5：会話が自動で進み、直前のおしゃべりは「読み直す」で見返せます。会話の開始目安は15〜25秒ごと（会話中は次の開始を待ちます）。</div></div><script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.6</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}#friendship{font-size:12px;color:#936e7e;text-align:center;min-height:20px;margin-bottom:7px}#chatInfo{font-size:13px;text-align:center;background:#fff7ee;border-radius:12px;padding:8px;margin:8px 0}#chatInfo[hidden]{display:none}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.6</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。雪だるまたちが部屋と階段を通って移動するよ！おしゃべりは自動で進み、タップで読み直せるよ。</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div id="friendship">💞 仲良し度は交流すると上がるよ</div><div id="chatInfo" hidden><span id="chatText"></span> <button id="chatNext" type="button">💬 会話を見る</button></div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.6：部屋から部屋へ通路を歩いて移動。会話・仲良し度・お世話はそのまま！通路は仮配置なので家具と一部重なることがあります。</div></div><script>
 (()=>{'use strict';
 const C=document.getElementById('scene'),ctx=C.getContext('2d'),S=document.getElementById('status'),B=document.getElementById('bubble'),clock=document.getElementById('clock');
 const W=1200,H=675;
@@ -13,6 +13,93 @@ const rooms=[
 {id:'play',name:'🧸 あそび部屋',x:905,y:355,w:292,h:220,walk:{x:945,y:517,w:215,h:31}},
 {id:'garden',name:'🌲 お庭',x:4,y:344,w:177,h:290,walk:{x:35,y:565,w:115,h:50}}];
 const R=id=>rooms.find(r=>r.id===id)||rooms[3];
+
+/* ===== Ver.0.6: dollhouse room-to-room movement =====
+ * Routes are deliberately authored in the same 1200x675 canvas coordinates
+ * as the background. Future versions can refine passage/furniture layers.
+ * A route is a list of visible connected points; no teleporting on room change.
+ */
+const WALK_SPEED=100;
+const ROOM_LINKS={
+ garden:['living'],
+ living:['garden','kitchen','bed','craft'],
+ kitchen:['living','play'],
+ play:['kitchen'],
+ bed:['living','craft'],
+ craft:['bed','salon','living'],
+ salon:['craft']
+};
+const PASSAGES={
+ 'garden|living':[{x:154,y:569},{x:195,y:554},{x:326,y:537}],
+ 'kitchen|living':[{x:673,y:530},{x:585,y:530},{x:503,y:537}],
+ 'kitchen|play':[{x:865,y:530},{x:914,y:530}],
+ 'bed|craft':[{x:460,y:307},{x:512,y:306},{x:632,y:307}],
+ 'craft|salon':[{x:820,y:308},{x:872,y:309},{x:955,y:311}],
+ // The central staircase is a compact simplified route.
+ 'bed|living':[{x:450,y:304},{x:488,y:319},{x:543,y:373},{x:531,y:454},{x:497,y:524}],
+ 'craft|living':[{x:646,y:307},{x:555,y:337},{x:550,y:415},{x:500,y:522}]
+};
+function walkCenter(room){
+ const z=R(room).walk;
+ return {x:z.x+z.w/2,y:z.y+z.h/2};
+}
+function findRoomPath(start,end){
+ if(start===end)return [start];
+ const queue=[[start]],seen=new Set([start]);
+ while(queue.length){
+  const path=queue.shift();
+  for(const next of ROOM_LINKS[path[path.length-1]]||[]){
+   if(seen.has(next))continue;
+   const candidate=[...path,next];
+   if(next===end)return candidate;
+   seen.add(next);queue.push(candidate);
+  }
+ }
+ return [start,end];
+}
+function edgePoints(from,to){
+ const a=from<to?from+'|'+to:to+'|'+from;
+ const points=PASSAGES[a]||[];
+ return from<to?points:points.slice().reverse();
+}
+function startWalk(p,roomId,finalPoint){
+ const current=R(p.room).id,target=R(roomId).id;
+ const end=finalPoint||point(R(target));
+ const path=findRoomPath(current,target);
+ const steps=[];
+ if(path.length>1){
+  steps.push(walkCenter(current));
+  for(let i=0;i<path.length-1;i++){
+   steps.push(...edgePoints(path[i],path[i+1]));
+   steps.push(walkCenter(path[i+1]));
+  }
+ }
+ steps.push({x:end.x,y:end.y});
+ p.route=steps;
+ p.destinationRoom=target;
+ p.traveling=true;
+ const next=p.route.shift();
+ p.tx=next.x;p.ty=next.y;
+}
+function finishWalkStep(p){
+ if(p.route&&p.route.length){
+  const n=p.route.shift();
+  p.tx=n.x;p.ty=n.y;
+ }else if(p.traveling){
+  p.traveling=false;
+  p.room=p.destinationRoom||p.room;
+  p.destinationRoom=null;
+ }
+}
+function moveTowardTarget(p,dt){
+ const d=Math.hypot(p.tx-p.x,p.ty-p.y);
+ if(d<=1){finishWalkStep(p);return}
+ const move=Math.min(d,WALK_SPEED*dt);
+ p.x+=(p.tx-p.x)/d*move;
+ p.y+=(p.ty-p.y)/d*move;
+ if(move>=d-.01)finishWalkStep(p);
+}
+
 const definitions=[['ぴかる','#ecc75c','garden'],['ふくる','#ae8acb','living'],['ふわる','#f4f0f7','craft'],['しずる','#8fb9e2','bed'],['ぽかん','#f4a65b','living'],['まめる','#92cda8','craft'],['くろまる','#81838c','garden'],['ろぜる','#bf6572','kitchen'],['ぴょん','#ef99c5','play']];
 const image=new Image(); let imageReady=false,imageFailed=false;
 image.onload=()=>{imageReady=true; B.textContent='おうちの水彩背景が表示されたよ！ 雪だるまをタップしてみてね。'};
@@ -27,7 +114,7 @@ for(const [name,path] of Object.entries(spritePaths)){
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function point(room){const z=room.walk;return{x:z.x+Math.random()*z.w,y:z.y+Math.random()*z.h}}
 let saved=[];try{saved=JSON.parse(localStorage.getItem('yukidaruma-v01')||'[]');if(!Array.isArray(saved))saved=[]}catch{}
-const people=definitions.map(([name,color,home],i)=>{const prev=saved[i]||{},room=R(prev.room||home),pos=point(room);return{name,color,room:room.id,x:pos.x,y:pos.y,tx:pos.x,ty:pos.y,joy:prev.joy??80,food:prev.food??80,energy:prev.energy??75,next:performance.now()+2000+Math.random()*2800,emote:'',emoteUntil:0,blink:0}});
+const people=definitions.map(([name,color,home],i)=>{const prev=saved[i]||{},room=R(prev.room||home),pos=point(room);return{name,color,room:room.id,x:pos.x,y:pos.y,tx:pos.x,ty:pos.y,joy:prev.joy??80,food:prev.food??80,energy:prev.energy??75,next:performance.now()+2000+Math.random()*2800,emote:'',emoteUntil:0,blink:0,route:[],traveling:false,destinationRoom:null}});
 let selected=null,zoom=null,last=performance.now(),lastSave=last;
 
 const CHAR_IDS={ぴかる:'pikaru',ふくる:'fukuru',ふわる:'fuwaru',しずる:'shizuru',ぽかん:'pokan',まめる:'mameru',くろまる:'kuromaru',ろぜる:'rozeru',ぴょん:'pyon'};
@@ -86,31 +173,28 @@ function canStartEvent(e,t){
  return t-(eventSeen.get(e.id)||-1e12) >= (e.cooldownSeconds||240)*1000;
 }
 function prepareEvent(e,t){
- const ids=e.participants;
  const room=R(ROOM_ALIASES[e.room]||e.room);
- const centerX=room.walk.x+room.walk.w/2;
- const centerY=room.walk.y+room.walk.h/2;
+ const ids=e.participants;
  const participants=ids.map(id=>people.find(p=>p.name===ID_NAMES[id]));
  if(participants.some(p=>!p))return;
+ const centerX=room.walk.x+room.walk.w/2,centerY=room.walk.y+room.walk.h/2;
  participants.forEach((p,i)=>{
   busyNames.add(p.name);
-  p.room=room.id;
-  // 部屋をまたぐときの瞬間移動は従来仕様。到着後に交流する。
-  if(p.x<room.walk.x-20||p.x>room.walk.x+room.walk.w+20||p.y<room.walk.y-25||p.y>room.walk.y+room.walk.h+30){
-   const q=point(room);p.x=q.x;p.y=q.y;
-  }
-  p.tx=Math.max(room.walk.x,Math.min(room.walk.x+room.walk.w,centerX+(i-(ids.length-1)/2)*43));
-  p.ty=centerY;
+  const target={
+   x:Math.max(room.walk.x,Math.min(room.walk.x+room.walk.w,centerX+(i-(ids.length-1)/2)*43)),
+   y:centerY
+  };
+  // Always finish gathering through a route; do not change x/y instantly.
+  startWalk(p,room.id,target);
   p.next=t+90000;
  });
- activeEvent={e,participants,phase:'gathering',start:t,deadline:t+30000,variant:[],line:0};
- // 会話開始時刻を基準に次の開始目安を決める（15〜25秒）。
+ activeEvent={e,participants,phase:'gathering',start:t,deadline:t+40000,variant:[],line:0};
  nextSocialAt=t+15000+Math.random()*10000;
  eventSeen.set(e.id,t);
  replayEvent=null;
  chatInfo.hidden=false;
- chatText.textContent=participants.map(p=>p.name).join('・')+' が集まっているよ…';
- chatNext.textContent='💬 会話を読む';chatNext.disabled=true;
+ chatText.textContent=participants.map(p=>p.name).join('・')+'が歩いて集まっているよ…';
+ chatNext.textContent='💬 おしゃべり準備中';chatNext.disabled=true;
 }
 function beginTalk(t){
  if(!activeEvent)return;
@@ -185,7 +269,7 @@ function updateSocial(t){
  if(document.hidden)return;
  if(activeEvent){
   if(activeEvent.phase==='gathering'){
-   if(activeEvent.participants.every(p=>Math.hypot(p.x-p.tx,p.y-p.ty)<4)||t-activeEvent.start>14000)beginTalk(t);
+   if(activeEvent.participants.every(p=>!p.traveling&&Math.hypot(p.x-p.tx,p.y-p.ty)<4))beginTalk(t);
   }else if(t>=activeEvent.deadline)advanceTalk();
   return;
  }
@@ -287,11 +371,37 @@ for(const p of people.slice().sort((a,b)=>a.y-b.y))drawPerson(p,t);
 ctx.restore();
 if(zoom){rounded(730,625,458,38,10,'#fffdf8e8');text(`🔍 ${R(zoom).name}を拡大中（ボタンで全体に戻る）`,748,650,15)}
 }
-function update(t){const dt=Math.min((t-last)/1000,.07);last=t;
-for(const p of people){const d=Math.hypot(p.tx-p.x,p.ty-p.y);if(d>1){const v=Math.min(d,18*dt);p.x+=(p.tx-p.x)/d*v;p.y+=(p.ty-p.y)/d*v}
-else if(t>p.next){if(busyNames.has(p.name))continue;if(Math.random()<.12){const next=rooms[Math.floor(Math.random()*rooms.length)];p.room=next.id;const q=point(next);p.x=q.x;p.y=q.y;p.tx=q.x;p.ty=q.y;p.emote='✨';p.emoteUntil=t+1200}
-else{const q=point(R(p.room));p.tx=q.x;p.ty=q.y;}p.next=t+1800+Math.random()*4500}}
-updateSocial(t);if(t-lastSave>6500){store();lastSave=t}draw(t);requestAnimationFrame(update)}
+function update(t){
+ const dt=Math.min((t-last)/1000,.07);
+ last=t;
+ for(const p of people){
+  if(p.traveling){
+   moveTowardTarget(p,dt);
+   continue;
+  }
+  const d=Math.hypot(p.tx-p.x,p.ty-p.y);
+  if(d>1){
+   const v=Math.min(d,WALK_SPEED*dt);
+   p.x+=(p.tx-p.x)/d*v;
+   p.y+=(p.ty-p.y)/d*v;
+   continue;
+  }
+  if(t<=p.next||busyNames.has(p.name))continue;
+  // A minority of decisions become a true multi-room walk.
+  if(Math.random()<.22){
+   const other=rooms.filter(r=>r.id!==p.room);
+   const next=other[Math.floor(Math.random()*other.length)];
+   startWalk(p,next.id,point(next));
+  }else{
+   const q=point(R(p.room));p.tx=q.x;p.ty=q.y;
+  }
+  p.next=t+2300+Math.random()*5000;
+ }
+ updateSocial(t);
+ if(t-lastSave>6500){store();lastSave=t}
+ draw(t);
+ requestAnimationFrame(update);
+}
 function refresh(){S.textContent=selected?`${selected.name}｜🍙${Math.round(selected.food)} 💗${Math.round(selected.joy)} 💤${Math.round(selected.energy)}`:'未選択';document.querySelectorAll('[data-act]').forEach(b=>b.disabled=!selected);updateFriendshipInfo()}
 C.addEventListener('click',e=>{const rect=C.getBoundingClientRect(),u=(e.clientX-rect.left)*W/rect.width,v=(e.clientY-rect.top)*H/rect.height,cam=getCamera(),px=(u-cam.dx)/cam.scale,py=(v-cam.dy)/cam.scale;
 if(activeEvent&&activeEvent.phase==='talking'){
