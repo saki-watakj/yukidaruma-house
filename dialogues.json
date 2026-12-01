@@ -1,0 +1,1336 @@
+{
+  "schemaVersion": "1.0",
+  "title": "ゆきだるまハウス 会話辞書",
+  "status": "初版／セリフ・確率はテスト後調整",
+  "principles": [
+    "独立したオリジナル雪だるまの会話。実在人物の口癖や決め台詞は模倣しない",
+    "自然な日本語。方言風表現はぽかん等にごく少量",
+    "1イベント2種類以上の会話候補。1〜3往復程度",
+    "会話はプレイ中だけ発生。閉じている間に未読イベントを消化しない",
+    "minBondは二者または複数参加者の必要な最小関係度の仮値"
+  ],
+  "characters": {
+    "pikaru": {
+      "id": "pikaru",
+      "name": "ぴかる",
+      "themeColor": "yellow",
+      "personality": "頼もしい、端的でやさしい",
+      "speechStyle": "「よし」「大丈夫？」など短く前向き。甘いものには表情が緩む",
+      "dialectPolicy": "落ち着いた標準語"
+    },
+    "fukuru": {
+      "id": "fukuru",
+      "name": "ふくる",
+      "themeColor": "purple",
+      "personality": "おっとり、聞き上手で茶目っ気",
+      "speechStyle": "「ん〜」「いいねぇ」など間のある話し方",
+      "dialectPolicy": "柔らかな標準語"
+    },
+    "fuwaru": {
+      "id": "fuwaru",
+      "name": "ふわる",
+      "themeColor": "white",
+      "personality": "自由、好奇心旺盛、いたずら好き",
+      "speechStyle": "軽い発見から話を始める。大げさな幼児語にはしない",
+      "dialectPolicy": "軽快な標準語"
+    },
+    "shizuru": {
+      "id": "shizuru",
+      "name": "しずる",
+      "themeColor": "blue",
+      "personality": "マイペース、照れ屋、実は面倒見がよい",
+      "speechStyle": "言葉少なめ、素直な一言が時々出る",
+      "dialectPolicy": "飾らない標準語"
+    },
+    "pokan": {
+      "id": "pokan",
+      "name": "ぽかん",
+      "themeColor": "orange",
+      "personality": "人懐っこく、明るいが静かな時間も好き",
+      "speechStyle": "「ねえねえ」「〜しよ！」中心。時々「〜やで」程度",
+      "dialectPolicy": "ほんのり方言風（過度な再現はしない）"
+    },
+    "mameru": {
+      "id": "mameru",
+      "name": "まめる",
+      "themeColor": "green",
+      "personality": "知的、やさしい、ちょっと天然",
+      "speechStyle": "観察や発見を素直に共有し、難しい言葉は控えめ",
+      "dialectPolicy": "丁寧すぎない標準語"
+    },
+    "kuromaru": {
+      "id": "kuromaru",
+      "name": "くろまる",
+      "themeColor": "black",
+      "personality": "寡黙、誠実、親しい相手にはいたずら",
+      "speechStyle": "短い一言と小さな冗談。「……」を乱用しない",
+      "dialectPolicy": "素朴な標準語"
+    },
+    "rozeru": {
+      "id": "rozeru",
+      "name": "ろぜる",
+      "themeColor": "red",
+      "personality": "凛として温かい、静かで上品",
+      "speechStyle": "穏やかな短文。芝居がかった敬語や決め台詞は避ける",
+      "dialectPolicy": "自然で落ち着いた標準語"
+    },
+    "pyon": {
+      "id": "pyon",
+      "name": "ぴょん",
+      "themeColor": "pink",
+      "personality": "元気、遊び好き、誰にでもフレンドリー",
+      "speechStyle": "感嘆は多め。ただし毎回叫ばず繊細な表情もある",
+      "dialectPolicy": "弾む標準語"
+    }
+  },
+  "events": [
+    {
+      "id": "daily_sofa",
+      "category": "daily",
+      "room": "living",
+      "participants": [
+        "fukuru",
+        "shizuru"
+      ],
+      "relationshipTag": "くつろぎ",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "fukuru",
+            "text": "ここ、あいてるよ〜"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "じゃあ、ちょっとだけ座る"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "うん、ゆっくりしてねぇ"
+          }
+        ],
+        [
+          {
+            "speaker": "shizuru",
+            "text": "このクッション、いい感じ"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "でしょ〜。さっきふかふかにしたの"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "ありがと"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_snack",
+      "category": "daily",
+      "room": "kitchen",
+      "participants": [
+        "pikaru",
+        "rozeru"
+      ],
+      "relationshipTag": "おやつ",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pikaru",
+            "text": "いい匂い。何作ってるの？"
+          },
+          {
+            "speaker": "rozeru",
+            "text": "小さな焼き菓子だよ"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "ひとつ、もらってもいい？"
+          }
+        ],
+        [
+          {
+            "speaker": "rozeru",
+            "text": "味見してみる？"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "もちろん！"
+          },
+          {
+            "speaker": "rozeru",
+            "text": "ふふ、熱いから気をつけて"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_garden",
+      "category": "daily",
+      "room": "garden",
+      "participants": [
+        "pikaru",
+        "pyon"
+      ],
+      "relationshipTag": "運動",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pyon",
+            "text": "あの木まで競争しよ！"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "いいよ。転ばないようにね"
+          },
+          {
+            "speaker": "pyon",
+            "text": "よーい、どん！"
+          }
+        ],
+        [
+          {
+            "speaker": "pikaru",
+            "text": "今日は何して遊ぶ？"
+          },
+          {
+            "speaker": "pyon",
+            "text": "ぴょんぴょん大会！"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "それなら負けないよ"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_book",
+      "category": "daily",
+      "room": "hobby",
+      "participants": [
+        "mameru",
+        "kuromaru"
+      ],
+      "relationshipTag": "読書",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "mameru",
+            "text": "この本、雪の形がたくさん載ってるよ"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "ほんとだ。一つずつ違うね"
+          }
+        ],
+        [
+          {
+            "speaker": "kuromaru",
+            "text": "その本、おもしろい？"
+          },
+          {
+            "speaker": "mameru",
+            "text": "うん。最後のページが特に好きなんだ"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "あとで貸して"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_accessory",
+      "category": "daily",
+      "room": "hobby",
+      "participants": [
+        "fuwaru",
+        "shizuru"
+      ],
+      "relationshipTag": "おしゃれ",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "fuwaru",
+            "text": "この帽子、少し斜めにしたらどう？"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "ん、悪くないかも"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "でしょ？"
+          }
+        ],
+        [
+          {
+            "speaker": "shizuru",
+            "text": "マフラー、曲がってない？"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "大丈夫。ちょっとした個性だよ"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "それ、便利な言葉だね"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_tea",
+      "category": "daily",
+      "room": "salon",
+      "participants": [
+        "rozeru",
+        "mameru"
+      ],
+      "relationshipTag": "お茶",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "rozeru",
+            "text": "今日は香りのいいお茶にしたよ"
+          },
+          {
+            "speaker": "mameru",
+            "text": "ほんとだ。雪の日にぴったりだね"
+          }
+        ],
+        [
+          {
+            "speaker": "mameru",
+            "text": "ここだと考え事がはかどるなぁ"
+          },
+          {
+            "speaker": "rozeru",
+            "text": "よかった。お茶もどうぞ"
+          },
+          {
+            "speaker": "mameru",
+            "text": "ありがとう"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_toys",
+      "category": "daily",
+      "room": "play",
+      "participants": [
+        "pyon",
+        "fuwaru"
+      ],
+      "relationshipTag": "遊び",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pyon",
+            "text": "積み木、どこまで高くできるかな！"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "横に伸ばしたら、もっと面白いかも"
+          },
+          {
+            "speaker": "pyon",
+            "text": "それやってみよう！"
+          }
+        ],
+        [
+          {
+            "speaker": "fuwaru",
+            "text": "新しい遊び、思いついちゃった"
+          },
+          {
+            "speaker": "pyon",
+            "text": "なになに？"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "まず、この箱を裏返すの"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_blanket",
+      "category": "daily",
+      "room": "bedroom",
+      "participants": [
+        "pokan",
+        "shizuru"
+      ],
+      "relationshipTag": "気づかい",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pokan",
+            "text": "毛布、ちょっとずれてるで"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "ん……ありがと"
+          },
+          {
+            "speaker": "pokan",
+            "text": "起こしてない？ よかった"
+          }
+        ],
+        [
+          {
+            "speaker": "shizuru",
+            "text": "その毛布、持ってきてくれたの？"
+          },
+          {
+            "speaker": "pokan",
+            "text": "うん。あったかい方がええかなって"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "ありがと。助かる"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_snow",
+      "category": "daily",
+      "room": "garden",
+      "participants": [
+        "kuromaru",
+        "pokan"
+      ],
+      "relationshipTag": "散歩",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pokan",
+            "text": "雪、ふかふかやな〜"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "足あとがきれいに残るね"
+          },
+          {
+            "speaker": "pokan",
+            "text": "並べて歩いてみよ！"
+          }
+        ],
+        [
+          {
+            "speaker": "kuromaru",
+            "text": "あっちの木、雪が積もってる"
+          },
+          {
+            "speaker": "pokan",
+            "text": "ほんまや。写真みたい！"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "しばらく見ていこう"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "daily_evening",
+      "category": "daily",
+      "room": "living",
+      "participants": [
+        "fukuru",
+        "rozeru"
+      ],
+      "relationshipTag": "夕方",
+      "minBond": 0,
+      "weight": 1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "fukuru",
+            "text": "今日はのんびりした日だったねぇ"
+          },
+          {
+            "speaker": "rozeru",
+            "text": "こういう日もいいね"
+          }
+        ],
+        [
+          {
+            "speaker": "rozeru",
+            "text": "そろそろ灯りをつけようか"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "うん、あったかい色がいいな〜"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_pikaru_fukuru",
+      "category": "pair",
+      "room": "living",
+      "participants": [
+        "pikaru",
+        "fukuru"
+      ],
+      "relationshipTag": "長年の相棒",
+      "minBond": 65,
+      "weight": 1.5,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pikaru",
+            "text": "この箱、そっちに置こうか"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "うん、棚はあけてあるよ〜"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "さすが。助かる"
+          }
+        ],
+        [
+          {
+            "speaker": "fukuru",
+            "text": "あ、それ取ってくれる？"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "これでしょ。はい"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "そうそう、早いねぇ"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_fuwaru_kuromaru",
+      "category": "pair",
+      "room": "play",
+      "participants": [
+        "fuwaru",
+        "kuromaru"
+      ],
+      "relationshipTag": "大親友",
+      "minBond": 65,
+      "weight": 1.6,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "fuwaru",
+            "text": "この積み木、秘密の入り口みたい"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "じゃあ、こっちは出口にする？"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "それいい！"
+          }
+        ],
+        [
+          {
+            "speaker": "kuromaru",
+            "text": "何作ってるの？"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "まだ秘密！ 少しだけ手伝って"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "いいよ、完成が楽しみ"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_pokan_rozeru",
+      "category": "pair",
+      "room": "salon",
+      "participants": [
+        "pokan",
+        "rozeru"
+      ],
+      "relationshipTag": "安心できる相手",
+      "minBond": 65,
+      "weight": 1.5,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pokan",
+            "text": "ここ、座ってもいい？"
+          },
+          {
+            "speaker": "rozeru",
+            "text": "もちろん。お茶をいれたところだよ"
+          },
+          {
+            "speaker": "pokan",
+            "text": "えへへ、落ち着くなぁ"
+          }
+        ],
+        [
+          {
+            "speaker": "rozeru",
+            "text": "今日は少し静かだね"
+          },
+          {
+            "speaker": "pokan",
+            "text": "うん。ここだと、のんびりできる"
+          },
+          {
+            "speaker": "rozeru",
+            "text": "それならよかった"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_pokan_shizuru",
+      "category": "pair",
+      "room": "living",
+      "participants": [
+        "pokan",
+        "shizuru"
+      ],
+      "relationshipTag": "お世話する仲",
+      "minBond": 55,
+      "weight": 1.4,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pokan",
+            "text": "クッション、もうひとついる？"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "ん、これで大丈夫"
+          },
+          {
+            "speaker": "pokan",
+            "text": "そっか。何かあったら呼んでな"
+          }
+        ],
+        [
+          {
+            "speaker": "shizuru",
+            "text": "ぽかん、ちょっと休んだら？"
+          },
+          {
+            "speaker": "pokan",
+            "text": "え、ぼく？"
+          },
+          {
+            "speaker": "shizuru",
+            "text": "いつも動いてるからさ"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_pikaru_pyon",
+      "category": "pair",
+      "room": "garden",
+      "participants": [
+        "pikaru",
+        "pyon"
+      ],
+      "relationshipTag": "運動仲間",
+      "minBond": 60,
+      "weight": 1.2,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pyon",
+            "text": "今日は何回跳べるかな！"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "数えてあげるよ"
+          },
+          {
+            "speaker": "pyon",
+            "text": "よーし、いくよ！"
+          }
+        ],
+        [
+          {
+            "speaker": "pikaru",
+            "text": "ちょっと休憩しようか"
+          },
+          {
+            "speaker": "pyon",
+            "text": "あと一回だけ！"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "じゃあ、そのあとお茶ね"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_fukuru_pokan",
+      "category": "pair",
+      "room": "living",
+      "participants": [
+        "fukuru",
+        "pokan"
+      ],
+      "relationshipTag": "おふざけ仲間",
+      "minBond": 60,
+      "weight": 1.4,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pokan",
+            "text": "見て！ へんな歩き方できた！"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "あはは、なにそれ〜"
+          },
+          {
+            "speaker": "pokan",
+            "text": "ふくるもやってみて！"
+          }
+        ],
+        [
+          {
+            "speaker": "fukuru",
+            "text": "その帽子、今日はずいぶん斜めだねぇ"
+          },
+          {
+            "speaker": "pokan",
+            "text": "これが今日の気分やねん！"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "ふふ、似合ってるよ"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_fukuru_pyon",
+      "category": "pair",
+      "room": "play",
+      "participants": [
+        "fukuru",
+        "pyon"
+      ],
+      "relationshipTag": "おふざけ仲間",
+      "minBond": 60,
+      "weight": 1.3,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pyon",
+            "text": "ふくる、これ一緒にやろ！"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "え〜、難しそうだねぇ"
+          },
+          {
+            "speaker": "pyon",
+            "text": "大丈夫、楽しいから！"
+          }
+        ],
+        [
+          {
+            "speaker": "fukuru",
+            "text": "そろそろ休憩しない？"
+          },
+          {
+            "speaker": "pyon",
+            "text": "あとちょっとだけ！"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "ふふ、元気だねぇ"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_pokan_kuromaru",
+      "category": "pair",
+      "room": "garden",
+      "participants": [
+        "pokan",
+        "kuromaru"
+      ],
+      "relationshipTag": "気楽な仲",
+      "minBond": 60,
+      "weight": 1.2,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pokan",
+            "text": "このベンチ、ちょうど二人分やな"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "うん。少し座ろうか"
+          },
+          {
+            "speaker": "pokan",
+            "text": "そうしよ〜"
+          }
+        ],
+        [
+          {
+            "speaker": "kuromaru",
+            "text": "雪の音、静かだね"
+          },
+          {
+            "speaker": "pokan",
+            "text": "ほんまや。なんか落ち着く"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "もう少しここにいよう"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_mameru_pyon",
+      "category": "pair",
+      "room": "hobby",
+      "participants": [
+        "mameru",
+        "pyon"
+      ],
+      "relationshipTag": "遊びの発明仲間",
+      "minBond": 55,
+      "weight": 1.2,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "mameru",
+            "text": "紙の輪っかをつなぐと、長い飾りになるよ"
+          },
+          {
+            "speaker": "pyon",
+            "text": "じゃあ部屋いっぱいにしよう！"
+          },
+          {
+            "speaker": "mameru",
+            "text": "それはちょっと長すぎるかも！"
+          }
+        ],
+        [
+          {
+            "speaker": "pyon",
+            "text": "新しいゲーム考えた！"
+          },
+          {
+            "speaker": "mameru",
+            "text": "ルールを教えて"
+          },
+          {
+            "speaker": "pyon",
+            "text": "まず全員で片足ぴょん！"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_pikaru_pokan",
+      "category": "pair",
+      "room": "garden",
+      "participants": [
+        "pikaru",
+        "pokan"
+      ],
+      "relationshipTag": "頼れるお兄ちゃん",
+      "minBond": 55,
+      "weight": 1.2,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "pokan",
+            "text": "ちょっと手伝ってほしいことあってん"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "いいよ。どこからやろうか？"
+          },
+          {
+            "speaker": "pokan",
+            "text": "助かる〜！"
+          }
+        ],
+        [
+          {
+            "speaker": "pikaru",
+            "text": "その荷物、一緒に運ぼう"
+          },
+          {
+            "speaker": "pokan",
+            "text": "ほんま？ ありがとう！"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "二人ならすぐだよ"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_fuwaru_pikaru",
+      "category": "pair",
+      "room": "living",
+      "participants": [
+        "fuwaru",
+        "pikaru"
+      ],
+      "relationshipTag": "やさしいいたずら",
+      "minBond": 55,
+      "weight": 1.1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "fuwaru",
+            "text": "ぴかる、クッションが帽子みたいになってる"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "えっ、どこ？"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "ふふ、ちょっと見てほしかっただけ"
+          }
+        ],
+        [
+          {
+            "speaker": "pikaru",
+            "text": "さっきから何を笑ってるの？"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "内緒。あとで教えるね"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "なんだか気になるな"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pair_kuromaru_pikaru",
+      "category": "pair",
+      "room": "hobby",
+      "participants": [
+        "kuromaru",
+        "pikaru"
+      ],
+      "relationshipTag": "からかい仲間",
+      "minBond": 55,
+      "weight": 1.1,
+      "cooldownSeconds": 240,
+      "variants": [
+        [
+          {
+            "speaker": "kuromaru",
+            "text": "その箱、上下逆だよ"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "あ、ほんとだ！"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "ふふ、珍しいね"
+          }
+        ],
+        [
+          {
+            "speaker": "pikaru",
+            "text": "よし、これで完成！"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "あれ、最後のねじは？"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "……そこにあったのか"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "group_prank",
+      "category": "group",
+      "room": "living",
+      "participants": [
+        "fuwaru",
+        "kuromaru",
+        "pikaru"
+      ],
+      "relationshipTag": "ちょっとしたいたずら",
+      "minBond": 60,
+      "weight": 0.6,
+      "cooldownSeconds": 480,
+      "variants": [
+        [
+          {
+            "speaker": "fuwaru",
+            "text": "あのクッション、きれいに並べてみない？"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "一つだけ向きを変えよう"
+          },
+          {
+            "speaker": "pikaru",
+            "text": "あれ、なんか違う？"
+          }
+        ],
+        [
+          {
+            "speaker": "pikaru",
+            "text": "みんな何してるの？"
+          },
+          {
+            "speaker": "fuwaru",
+            "text": "お部屋の模様替え！"
+          },
+          {
+            "speaker": "kuromaru",
+            "text": "たぶん、ね"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "group_silly",
+      "category": "group",
+      "room": "play",
+      "participants": [
+        "fukuru",
+        "pokan",
+        "pyon"
+      ],
+      "relationshipTag": "おふざけトリオ",
+      "minBond": 60,
+      "weight": 0.7,
+      "cooldownSeconds": 480,
+      "variants": [
+        [
+          {
+            "speaker": "pyon",
+            "text": "いちばん変なポーズ選手権！"
+          },
+          {
+            "speaker": "pokan",
+            "text": "それなら任せて！"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "あはは、もう笑っちゃうよ〜"
+          }
+        ],
+        [
+          {
+            "speaker": "pokan",
+            "text": "いっせーので跳ぼ！"
+          },
+          {
+            "speaker": "pyon",
+            "text": "やったー！"
+          },
+          {
+            "speaker": "fukuru",
+            "text": "えっ、ちょっと待って〜"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "group_tea",
+      "category": "group",
+      "room": "salon",
+      "participants": [
+        "rozeru",
+        "pokan",
+        "mameru"
+      ],
+      "relationshipTag": "静かな集まり",
+      "minBond": 55,
+      "weight": 0.6,
+      "cooldownSeconds": 480,
+      "variants": [
+        [
+          {
+            "speaker": "rozeru",
+            "text": "みんなの分もお茶をいれたよ"
+          },
+          {
+            "speaker": "mameru",
+            "text": "いい香りだね"
+          },
+          {
+            "speaker": "pokan",
+            "text": "今日はここでゆっくりしよ"
+          }
+        ],
+        [
+          {
+            "speaker": "mameru",
+            "text": "窓の外、雪がきらきらしてる"
+          },
+          {
+            "speaker": "pokan",
+            "text": "ほんまや、きれい！"
+          },
+          {
+            "speaker": "rozeru",
+            "text": "あたたかいお茶と一緒に楽しもう"
+          }
+        ]
+      ]
+    }
+  ],
+  "careReactions": {
+    "pikaru": {
+      "feed": [
+        "ありがとう！ちょっと元気出た",
+        "おいしいね。あとで一緒に食べよう"
+      ],
+      "play": [
+        "よし、いこう！",
+        "いいね、体を動かそう"
+      ],
+      "pet": [
+        "ふふ、ありがとう",
+        "照れるけど、うれしいよ"
+      ],
+      "rest": [
+        "少し休んでから動こうかな",
+        "ありがとう。ひと休みするね"
+      ]
+    },
+    "fukuru": {
+      "feed": [
+        "ん〜、おいしいねぇ",
+        "ちょうどおなかすいてた〜"
+      ],
+      "play": [
+        "ふふ、何して遊ぶ？",
+        "のんびりでもいいかな〜"
+      ],
+      "pet": [
+        "えへへ、ありがと〜",
+        "なんだかほっとするねぇ"
+      ],
+      "rest": [
+        "ちょっとごろごろしよ〜",
+        "いいねぇ、おやすみ〜"
+      ]
+    },
+    "fuwaru": {
+      "feed": [
+        "これ、面白い味！",
+        "ねえ、もうひと口いい？"
+      ],
+      "play": [
+        "いいこと思いついた！",
+        "ちょっと違う遊び方、試してみよう"
+      ],
+      "pet": [
+        "ふふ、くすぐったい！",
+        "えへっ、ありがと"
+      ],
+      "rest": [
+        "新しい夢が見られそう",
+        "少し休んで、また探検しよ"
+      ]
+    },
+    "shizuru": {
+      "feed": [
+        "……おいしい。ありがと",
+        "これ、好きかも"
+      ],
+      "play": [
+        "まあ、少しならいいよ",
+        "ん、何するの？"
+      ],
+      "pet": [
+        "……ありがと",
+        "ふふ、ちょっと照れる"
+      ],
+      "rest": [
+        "うん、もう少し寝る",
+        "静かでいいね"
+      ]
+    },
+    "pokan": {
+      "feed": [
+        "わあ、おいしそう！",
+        "ありがと！元気出るわ〜"
+      ],
+      "play": [
+        "やった！何して遊ぶ？",
+        "一緒ならもっと楽しいな！"
+      ],
+      "pet": [
+        "えへへ、うれしい！",
+        "くすぐったいって〜！"
+      ],
+      "rest": [
+        "ちょっと休憩しよかな",
+        "そっとしてくれてありがと"
+      ]
+    },
+    "mameru": {
+      "feed": [
+        "おいしい！何が入ってるんだろう",
+        "ありがとう、いい香りだね"
+      ],
+      "play": [
+        "おもしろそう！試してみよう",
+        "ルールを考えるのも楽しいね"
+      ],
+      "pet": [
+        "ありがとう、うれしいよ",
+        "ふふ、落ち着くね"
+      ],
+      "rest": [
+        "読書の続きはあとでね",
+        "少し目を休めようかな"
+      ]
+    },
+    "kuromaru": {
+      "feed": [
+        "ありがとう。おいしいね",
+        "これ、また食べたいな"
+      ],
+      "play": [
+        "いいよ。一緒にやろう",
+        "何から始める？"
+      ],
+      "pet": [
+        "……ありがと",
+        "ちょっとびっくりした。うれしいよ"
+      ],
+      "rest": [
+        "少し休もうかな",
+        "うん、おやすみ"
+      ]
+    },
+    "rozeru": {
+      "feed": [
+        "ありがとう。香りもいいね",
+        "ふふ、ごちそうさま"
+      ],
+      "play": [
+        "いいね。ゆっくり楽しもう",
+        "どんな遊びかな？"
+      ],
+      "pet": [
+        "ふふ、ありがとう",
+        "心があたたかくなるね"
+      ],
+      "rest": [
+        "少し静かな時間にしよう",
+        "ありがとう。ゆっくり休むね"
+      ]
+    },
+    "pyon": {
+      "feed": [
+        "やった！おいしい〜！",
+        "これ食べたら元気いっぱい！"
+      ],
+      "play": [
+        "いえーい！遊ぼう！",
+        "次はなにする？ わくわく！"
+      ],
+      "pet": [
+        "わーい、ありがと！",
+        "えへへ、うれしいな！"
+      ],
+      "rest": [
+        "ちょっとだけおやすみ！",
+        "元気をためて、また遊ぼ！"
+      ]
+    }
+  },
+  "careActions": [
+    "feed",
+    "play",
+    "pet",
+    "rest"
+  ],
+  "displayRules": {
+    "maxConcurrentEvents": 2,
+    "showFirstLineWithoutTap": true,
+    "advanceByTap": true,
+    "autoExpireSeconds": 20,
+    "cooldownPerEventSeconds": "events[].cooldownSeconds",
+    "noNormalTalkDuringSleep": true,
+    "eventLocations": "participant character positions"
+  },
+  "implementationNotes": [
+    "room ID: living/kitchen/play/bedroom/hobby/salon/garden",
+    "日常会話にも参加者と場所の条件がある。キャラクターの現在位置と行動状態を確認する",
+    "参加者の重複を防ぎ、同時開催イベントへ同じキャラクターを登録しない",
+    "三者イベントのminBond評価は実装時に必要ペアの定義を決める",
+    "台詞データにHTMLを埋め込まず文字列として安全に表示する"
+  ]
+}

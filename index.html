@@ -1,5 +1,5 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.3</title><style>
-*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.3</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。水彩キャラクターの9体が遊びにきたよ！「部屋を拡大」でズームできるよ。</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.3：9体の透明PNGキャラクターを表示。画像が未追加の場合は仮デザインに自動切替。部屋間移動は試作中です。</div></div><script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゆきだるまハウス Ver.0.4</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff8f3;color:#66544f;font-family:'Yu Gothic','Hiragino Kaku Gothic ProN',system-ui,sans-serif}.wrap{max-width:1220px;margin:auto;padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px}.pill{background:white;border-radius:99px;padding:8px 12px;font-size:13px}.stage{background:#dcecf6;border:7px solid white;border-radius:20px;box-shadow:0 8px 30px #ad9d922f;overflow:hidden}canvas{width:100%;display:block;touch-action:manipulation}.hint{text-align:center;font-size:13px;margin:8px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border-radius:16px;padding:10px}.tools button{border:0;border-radius:12px;background:#f6e6d9;color:#6a5046;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.tools button:disabled{opacity:.35;cursor:default}.tools button:hover:not(:disabled){background:#edd4c2}.status{font-size:14px;min-width:230px}.footer{font-size:12px;text-align:center;color:#88776f;padding:8px}#bubble{min-height:24px;text-align:center;font-weight:600;color:#ab7184}#friendship{font-size:12px;color:#936e7e;text-align:center;min-height:20px;margin-bottom:7px}#chatInfo{font-size:13px;text-align:center;background:#fff7ee;border-radius:12px;padding:8px;margin:8px 0}#chatInfo[hidden]{display:none}button:focus-visible{outline:3px solid #6596c1}</style></head><body><div class="wrap"><header><h1>⛄ ゆきだるまハウス <small style="font-size:13px">Ver.0.4</small></h1><span class="pill" id="clock">⏰ --:--</span></header><div class="stage"><canvas id="scene" width="1200" height="675" aria-label="6部屋とお庭で暮らす9体のゆきだるま"></canvas></div><p class="hint">雪だるまをタップして選んでね。雪だるまたちが友達とおしゃべりするよ！吹き出しや「会話を見る」をタップしてね。</p><div id="bubble" aria-live="polite">まずは好きな雪だるまを選んでみよう！</div><div id="friendship">💞 仲良し度は交流すると上がるよ</div><div id="chatInfo" hidden><span id="chatText"></span> <button id="chatNext" type="button">💬 会話を見る</button></div><div class="tools"><span class="status" id="status">未選択</span><button data-act="feed" disabled>🍙 ごはん</button><button data-act="pet" disabled>💕 なでなで</button><button data-act="play" disabled>🧸 あそぶ</button><button data-act="rest" disabled>💤 休む</button><button id="zoom">🔍 部屋を拡大</button><button id="reset">↻ 最初から</button></div><div class="footer">Ver.0.4：25種類の交流イベントと仲良し度を追加。仲良し度はこのブラウザに保存されます。部屋間の移動は引き続き試作中です。</div></div><script>
 (()=>{'use strict';
 const C=document.getElementById('scene'),ctx=C.getContext('2d'),S=document.getElementById('status'),B=document.getElementById('bubble'),clock=document.getElementById('clock');
 const W=1200,H=675;
@@ -29,6 +29,151 @@ function point(room){const z=room.walk;return{x:z.x+Math.random()*z.w,y:z.y+Math
 let saved=[];try{saved=JSON.parse(localStorage.getItem('yukidaruma-v01')||'[]');if(!Array.isArray(saved))saved=[]}catch{}
 const people=definitions.map(([name,color,home],i)=>{const prev=saved[i]||{},room=R(prev.room||home),pos=point(room);return{name,color,room:room.id,x:pos.x,y:pos.y,tx:pos.x,ty:pos.y,joy:prev.joy??80,food:prev.food??80,energy:prev.energy??75,next:performance.now()+2000+Math.random()*2800,emote:'',emoteUntil:0,blink:0}});
 let selected=null,zoom=null,last=performance.now(),lastSave=last;
+
+const CHAR_IDS={ぴかる:'pikaru',ふくる:'fukuru',ふわる:'fuwaru',しずる:'shizuru',ぽかん:'pokan',まめる:'mameru',くろまる:'kuromaru',ろぜる:'rozeru',ぴょん:'pyon'};
+const ID_NAMES=Object.fromEntries(Object.entries(CHAR_IDS).map(([name,id])=>[id,name]));
+const ROOM_ALIASES={hobby:'craft',bedroom:'bed'};
+const FRIEND_KEY='yukidaruma-v04-friendships';
+const CLOSE_PAIRS=[
+ ['pikaru','fukuru'],['pikaru','pyon'],['pikaru','pokan'],
+ ['fuwaru','kuromaru'],['fukuru','pokan'],['fukuru','pyon'],
+ ['pokan','pyon'],['pokan','shizuru'],['pokan','rozeru'],
+ ['pokan','kuromaru'],['mameru','pyon']
+];
+function pairKey(a,b){return [a,b].sort().join('|')}
+const friendships={};
+for(const a of Object.values(CHAR_IDS))for(const b of Object.values(CHAR_IDS)){
+ if(a!==b && !Object.hasOwn(friendships,pairKey(a,b)))friendships[pairKey(a,b)]=55;
+}
+for(const [a,b] of CLOSE_PAIRS)friendships[pairKey(a,b)]=75;
+try{
+ const old=JSON.parse(localStorage.getItem(FRIEND_KEY)||'{}');
+ if(old && typeof old==='object')for(const [key,val] of Object.entries(old)){
+  if(Object.hasOwn(friendships,key) && Number.isFinite(val))friendships[key]=Math.max(0,Math.min(100,val));
+ }
+}catch{}
+function saveFriendships(){try{localStorage.setItem(FRIEND_KEY,JSON.stringify(friendships))}catch{}}
+function bondOf(a,b){return friendships[pairKey(a,b)]??55}
+function updateFriendshipInfo(){
+ const out=document.getElementById('friendship');
+ if(!selected){out.textContent='💞 友達と交流すると仲良し度が上がるよ';return}
+ const id=CHAR_IDS[selected.name];
+ const top=Object.keys(ID_NAMES).filter(x=>x!==id).sort((a,b)=>bondOf(id,b)-bondOf(id,a)).slice(0,3);
+ out.textContent='💞 '+selected.name+'の仲良し：'+top.map(x=>ID_NAMES[x]+' '+bondOf(id,x)).join(' ／ ');
+}
+let dialogueEvents=[];
+let activeEvent=null;
+let nextSocialAt=performance.now()+10000;
+const eventSeen=new Map();
+const busyNames=new Set();
+const chatInfo=document.getElementById('chatInfo');
+const chatText=document.getElementById('chatText');
+const chatNext=document.getElementById('chatNext');
+fetch('./dialogues.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+ .then(data=>{
+  if(!Array.isArray(data.events))throw Error('会話の形式が不正');
+  dialogueEvents=data.events.filter(e=>Array.isArray(e.participants)&&Array.isArray(e.variants)&&e.variants.length>0);
+  if(!activeEvent)B.textContent='💬 会話辞書を読み込んだよ！雪だるまたちを見守ってね。';
+ }).catch(err=>{console.warn('会話辞書を読み込めませんでした',err);B.textContent='💬 会話の読み込みに失敗したよ。dialogues.json があるか確認してね。'});
+function canStartEvent(e,t){
+ const ids=e.participants||[];
+ if(ids.length<2||ids.length>3)return false;
+ if(ids.some(id=>!ID_NAMES[id]||busyNames.has(ID_NAMES[id])))return false;
+ if(!R(ROOM_ALIASES[e.room]||e.room))return false;
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(bondOf(ids[i],ids[j])<(e.minBond||0))return false;
+ return t-(eventSeen.get(e.id)||-1e12) >= (e.cooldownSeconds||240)*1000;
+}
+function prepareEvent(e,t){
+ const ids=e.participants;
+ const room=R(ROOM_ALIASES[e.room]||e.room);
+ const centerX=room.walk.x+room.walk.w/2;
+ const centerY=room.walk.y+room.walk.h/2;
+ const participants=ids.map(id=>people.find(p=>p.name===ID_NAMES[id]));
+ if(participants.some(p=>!p))return;
+ participants.forEach((p,i)=>{
+  busyNames.add(p.name);
+  p.room=room.id;
+  // 部屋をまたぐときの瞬間移動は従来仕様。到着後に交流する。
+  if(p.x<room.walk.x-20||p.x>room.walk.x+room.walk.w+20||p.y<room.walk.y-25||p.y>room.walk.y+room.walk.h+30){
+   const q=point(room);p.x=q.x;p.y=q.y;
+  }
+  p.tx=Math.max(room.walk.x,Math.min(room.walk.x+room.walk.w,centerX+(i-(ids.length-1)/2)*43));
+  p.ty=centerY;
+  p.next=t+90000;
+ });
+ activeEvent={e,participants,phase:'gathering',start:t,deadline:t+30000,variant:[],line:0};
+ eventSeen.set(e.id,t);
+ chatInfo.hidden=false;
+ chatText.textContent=participants.map(p=>p.name).join('・')+' が集まっているよ…';
+ chatNext.textContent='💬 会話を読む';chatNext.disabled=true;
+}
+function beginTalk(t){
+ if(!activeEvent)return;
+ activeEvent.phase='talking';
+ const choices=activeEvent.e.variants.filter(v=>Array.isArray(v)&&v.length>0);
+ if(!choices.length){finishTalk(false);return}
+ activeEvent.variant=choices[Math.floor(Math.random()*choices.length)];
+ activeEvent.line=0;activeEvent.deadline=t+40000;
+ showCurrentLine();
+}
+function showCurrentLine(){
+ if(!activeEvent||activeEvent.phase!=='talking')return;
+ const line=activeEvent.variant[activeEvent.line];
+ if(!line){finishTalk(true);return}
+ const name=ID_NAMES[line.speaker]||line.speaker;
+ chatInfo.hidden=false;
+ chatText.textContent=name+'「'+line.text+'」';
+ chatNext.disabled=false;
+ chatNext.textContent=activeEvent.line===activeEvent.variant.length-1?'💞 お話を終える':'💬 続きを読む';
+ B.textContent='💬 '+activeEvent.participants.map(p=>p.name).join('・')+'のおしゃべり';
+}
+function advanceTalk(){
+ if(!activeEvent)return;
+ if(activeEvent.phase==='gathering')return;
+ activeEvent.line++;
+ if(activeEvent.line>=activeEvent.variant.length)finishTalk(true);
+ else{activeEvent.deadline=performance.now()+40000;showCurrentLine()}
+}
+function finishTalk(completed){
+ const active=activeEvent;if(!active)return;
+ if(completed){
+  const ids=active.e.participants;
+  for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+   const k=pairKey(ids[i],ids[j]);friendships[k]=Math.min(100,friendships[k]+1);
+  }
+  saveFriendships();
+  B.textContent='💕 '+active.participants.map(p=>p.name).join('・')+'の仲良し度が少し上がったよ！';
+  updateFriendshipInfo();
+ }else B.textContent='⛄ みんなはまたそれぞれの時間に戻ったよ';
+ for(const p of active.participants){busyNames.delete(p.name);p.next=performance.now()+900+Math.random()*2000}
+ activeEvent=null;chatInfo.hidden=true;
+ nextSocialAt=performance.now()+32000+Math.random()*20000;
+}
+function updateSocial(t){
+ if(document.hidden)return;
+ if(activeEvent){
+  if(activeEvent.phase==='gathering'){
+   if(activeEvent.participants.every(p=>Math.hypot(p.x-p.tx,p.y-p.ty)<4)||t-activeEvent.start>14000)beginTalk(t);
+  }else if(t>activeEvent.deadline)finishTalk(true);
+  return;
+ }
+ if(t<nextSocialAt||!dialogueEvents.length)return;
+ const eligible=dialogueEvents.filter(e=>canStartEvent(e,t));
+ if(!eligible.length){nextSocialAt=t+10000;return}
+ const weighted=eligible.map(e=>({e,w:Math.max(0.1,Number(e.weight)||1)}));
+ const total=weighted.reduce((s,x)=>s+x.w,0);let chance=Math.random()*total;
+ const chosen=weighted.find(x=>(chance-=x.w)<=0)?.e||weighted[weighted.length-1].e;
+ prepareEvent(chosen,t);
+}
+chatNext.addEventListener('click',()=>{
+ if(!activeEvent)return;
+ if(zoom!==activeEvent.participants[0].room)zoom=activeEvent.participants[0].room;
+ advanceTalk();
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden && activeEvent){activeEvent.deadline+=120000;nextSocialAt+=120000}
+});
+
 function store(){try{localStorage.setItem('yukidaruma-v01',JSON.stringify(people.map(p=>({room:p.room,x:p.x,y:p.y,joy:p.joy,food:p.food,energy:p.energy}))))}catch{}}
 function ellipse(x,y,rx,ry,col){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
 function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
@@ -69,6 +214,22 @@ function drawPerson(p,t){
     rounded(p.x-14,p.y-97,42,26,12,'#fffdfa');
     text(p.emote,p.x-8,p.y-77,17);
   }
+  if(activeEvent&&activeEvent.phase==='talking'){
+    const line=activeEvent.variant[activeEvent.line];
+    if(line&&ID_NAMES[line.speaker]===p.name){
+      const maxWidth=250,pad=11,font=14;
+      ctx.font='600 '+font+'px sans-serif';
+      const chars=Array.from(line.text);const lines=[];let current='';
+      for(const ch of chars){if(ctx.measureText(current+ch).width>maxWidth-2*pad&&current){lines.push(current);current=ch}else current+=ch}
+      if(current)lines.push(current);
+      const h=22+lines.length*18, bx=Math.max(5,Math.min(W-maxWidth-5,p.x-maxWidth/2));
+      const by=Math.max(12,p.y-104-h);
+      rounded(bx,by,maxWidth,h,12,'#fffdf7f5','#e4bac4');
+      ctx.fillStyle='#6d4a50';ctx.font='600 '+font+'px sans-serif';
+      lines.forEach((s,i)=>ctx.fillText(s,bx+pad,by+21+i*18));
+      p.talkBox={x:bx,y:by,w:maxWidth,h:h};
+    }else p.talkBox=null;
+  }else p.talkBox=null;
   ctx.restore();
 }
 function getCamera(){if(!zoom)return{scale:1,dx:0,dy:0};const r=R(zoom);const cx=r.x+r.w/2,cy=r.y+r.h/2;const scale=zoom==='garden'?1.7:1.95;return{scale,dx:W/2-cx*scale,dy:H/2-cy*scale}}
@@ -80,17 +241,24 @@ if(zoom){rounded(730,625,458,38,10,'#fffdf8e8');text(`🔍 ${R(zoom).name}を拡
 }
 function update(t){const dt=Math.min((t-last)/1000,.07);last=t;
 for(const p of people){const d=Math.hypot(p.tx-p.x,p.ty-p.y);if(d>1){const v=Math.min(d,18*dt);p.x+=(p.tx-p.x)/d*v;p.y+=(p.ty-p.y)/d*v}
-else if(t>p.next){if(Math.random()<.12){const next=rooms[Math.floor(Math.random()*rooms.length)];p.room=next.id;const q=point(next);p.x=q.x;p.y=q.y;p.tx=q.x;p.ty=q.y;p.emote='✨';p.emoteUntil=t+1200}
+else if(t>p.next){if(busyNames.has(p.name))continue;if(Math.random()<.12){const next=rooms[Math.floor(Math.random()*rooms.length)];p.room=next.id;const q=point(next);p.x=q.x;p.y=q.y;p.tx=q.x;p.ty=q.y;p.emote='✨';p.emoteUntil=t+1200}
 else{const q=point(R(p.room));p.tx=q.x;p.ty=q.y;}p.next=t+1800+Math.random()*4500}}
-if(t-lastSave>6500){store();lastSave=t}draw(t);requestAnimationFrame(update)}
-function refresh(){S.textContent=selected?`${selected.name}｜🍙${Math.round(selected.food)} 💗${Math.round(selected.joy)} 💤${Math.round(selected.energy)}`:'未選択';document.querySelectorAll('[data-act]').forEach(b=>b.disabled=!selected)}
+updateSocial(t);if(t-lastSave>6500){store();lastSave=t}draw(t);requestAnimationFrame(update)}
+function refresh(){S.textContent=selected?`${selected.name}｜🍙${Math.round(selected.food)} 💗${Math.round(selected.joy)} 💤${Math.round(selected.energy)}`:'未選択';document.querySelectorAll('[data-act]').forEach(b=>b.disabled=!selected);updateFriendshipInfo()}
 C.addEventListener('click',e=>{const rect=C.getBoundingClientRect(),u=(e.clientX-rect.left)*W/rect.width,v=(e.clientY-rect.top)*H/rect.height,cam=getCamera(),px=(u-cam.dx)/cam.scale,py=(v-cam.dy)/cam.scale;
+if(activeEvent&&activeEvent.phase==='talking'){
+ const speaker=activeEvent.participants.find(p=>p.name===ID_NAMES[activeEvent.variant[activeEvent.line]?.speaker]);
+ if(speaker?.talkBox && px>=speaker.talkBox.x-8&&px<=speaker.talkBox.x+speaker.talkBox.w+8&&py>=speaker.talkBox.y-8&&py<=speaker.talkBox.y+speaker.talkBox.h+8){advanceTalk();return}
+}
 let best=null,dist=34;for(const p of people){const d=Math.hypot(p.x-px,p.y-24-py);if(d<dist){dist=d;best=p}}
-if(best){selected=best;B.textContent=`${best.name}「こんにちは！ きょうもよろしくね！」`;refresh();return}
+if(best){selected=best;
+ if(activeEvent&&activeEvent.phase==='talking'&&activeEvent.participants.includes(best))advanceTalk();
+ else B.textContent=best.name+'「こんにちは！ きょうもよろしくね！」';
+ refresh();return}
 const r=rooms.find(r=>px>=r.x&&px<=r.x+r.w&&py>=r.y&&py<=r.y+r.h);if(r){zoom=r.id;B.textContent=`${r.name}を拡大したよ！ 雪だるまをタップしてね。`}});
 document.querySelectorAll('[data-act]').forEach(btn=>btn.onclick=()=>{if(!selected)return;const a=btn.dataset.act;const response={feed:['food','🍙','ごはん、おいしい！'],pet:['joy','💕','えへへ、うれしいな！'],play:['joy','🎈','わーい、あそぼ！'],rest:['energy','💤','ちょっと休憩するね']};const[stat,emoji,line]=response[a];selected[stat]=Math.min(100,selected[stat]+20);selected.emote=emoji;selected.emoteUntil=performance.now()+2500;B.textContent=`${selected.name}「${line}」`;refresh();store()});
 document.getElementById('zoom').onclick=()=>{zoom=zoom?null:selected?.room||'living';B.textContent=zoom?`${R(zoom).name}を拡大したよ。もう一度押すと全体表示に戻るよ。`:'おうち全体に戻ったよ！'};
-document.getElementById('reset').onclick=()=>{if(confirm('この試作品の保存データを消して最初から始める？')){localStorage.removeItem('yukidaruma-v01');location.reload()}};
+document.getElementById('reset').onclick=()=>{if(confirm('この試作品の保存データを消して最初から始める？')){localStorage.removeItem('yukidaruma-v01');localStorage.removeItem(FRIEND_KEY);location.reload()}};
 function tickClock(){const now=new Date();clock.textContent=`${now.getHours()>=18||now.getHours()<6?'🌙':'☀️'} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`}
 tickClock();setInterval(tickClock,15000);refresh();requestAnimationFrame(update);
 })();
